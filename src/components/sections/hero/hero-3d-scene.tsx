@@ -15,6 +15,12 @@ import type { GLTFLoader } from "three-stdlib";
 // Draco圧縮メッシュ + KTX2圧縮テクスチャで書き出されたファイルをそのまま読み込む。
 const DARK_BASE = "/models/dark-room";
 
+// Dracoデコーダーを自前ホスティング（gstatic CDNへの外部リクエストを削減）。
+useGLTF.setDecoderPath("/draco/");
+
+// KTX2LoaderはWASMの初期化コストがあるため、4つのパーツ間で使い回す。
+let sharedKtx2Loader: KTX2Loader | null = null;
+
 // 家具一式のおおよその中心点（各メッシュ座標から算出）。カメラの注視点に使う。
 const DARK_CENTER = new Vector3(-0.14, 0.45, 0.7);
 const DARK_CAMERA_POS = new Vector3(-5.343347927650611, 5.814755800622669, 6.742415043273456);
@@ -25,8 +31,11 @@ type GLTFMaterials = Record<string, MeshStandardMaterial>;
 function useRoomGLTF(path: string) {
   const { gl } = useThree();
   return useGLTF(path, true, true, (loader: GLTFLoader) => {
-    const ktx2 = new KTX2Loader().setTranscoderPath("/basis/").detectSupport(gl);
-    loader.setKTX2Loader(ktx2);
+    if (!sharedKtx2Loader) {
+      sharedKtx2Loader = new KTX2Loader().setTranscoderPath("/basis/");
+    }
+    sharedKtx2Loader.detectSupport(gl);
+    loader.setKTX2Loader(sharedKtx2Loader);
   }) as unknown as { nodes: GLTFNodes; materials: GLTFMaterials };
 }
 
