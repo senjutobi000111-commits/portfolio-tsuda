@@ -11,9 +11,33 @@ import ProjectsSection from "@/components/sections/projects/projects-section";
 import BlogSection from "@/components/sections/blog/blog-section";
 import ContactSection from "@/components/sections/contact/contact-section";
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: "ManekiCat_29",
+    jobTitle: "Full-Stack AI Engineer",
+    url: "https://portfolio-manekicat29.vercel.app",
+    description:
+      "Webエンジニアとして8年間、ECサイトの制作から業務システム・SaaS・AI業務自動化まで幅広く開発。",
+    knowsAbout: [
+      "Web開発",
+      "EC構築",
+      "業務システム開発",
+      "AI業務自動化",
+      "UIデザイン",
+    ],
+  },
+};
+
 export default function Home() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
       <ScrollMemory />
       <Navbar />
       <HeroSection />

@@ -21,13 +21,13 @@ export const HeroRole = () => {
         </span>
       </m.div>
 
-      {/* 名前の代わりに表示するID */}
-      <m.p
+      {/* 名前の代わりに表示するID（ページ全体で唯一のh1） */}
+      <m.h1
         {...wipeReveal(0.32)}
         className="text-off-w font-serif-jp text-2xl font-bold leading-snug tracking-wide [text-shadow:0_1px_4px_rgba(0,0,0,0.95),0_3px_20px_rgba(0,0,0,0.65)] sm:text-3xl lg:text-[2.75rem] lg:leading-[1.25]"
       >
         ManekiCat_29
-      </m.p>
+      </m.h1>
 
       {/* サブ（提供価値） */}
       <m.p

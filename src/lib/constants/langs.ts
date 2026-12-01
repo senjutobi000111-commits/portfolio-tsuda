@@ -1,5 +1,3 @@
-import { BrazilFlag } from "@/components/svgs/BrazilFlag";
-import { USFlag } from "@/components/svgs/USFlag";
 import { SiTanstack } from "@/components/svgs/SiTanstack";
 import { SiPlaywright } from "@/components/svgs/SiPlaywright";
 import { SiBubble } from "@/components/svgs/SiBubble";
@@ -235,19 +233,6 @@ export const TECH_LANGUAGES = {
 export type ImagesData = typeof TECH_LANGUAGES;
 export type TechCode = keyof typeof TECH_LANGUAGES;
 
-export const INTL_LANGUAGES = {
-  en: {
-    code: "en",
-    name: "English",
-    flag: USFlag,
-    nativeName: "English",
-  },
-  pt: {
-    code: "pt",
-    name: "Português",
-    flag: BrazilFlag,
-    nativeName: "Português",
-  },
-} as const;
-
-export type LanguageCode = keyof typeof INTL_LANGUAGES;
+// サイトの実コンテンツは日本語固定（言語切り替え機能は廃止）。
+// en/pt の2キーは projects.json 等の既存データ構造との互換のために残している。
+export type LanguageCode = "en" | "pt";

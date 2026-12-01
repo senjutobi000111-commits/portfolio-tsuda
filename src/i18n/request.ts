@@ -1,22 +1,9 @@
 import { getRequestConfig } from "next-intl/server";
-import { cookies, headers } from "next/headers";
 
+// サイトの実コンテンツは日本語固定。言語切り替え機能は使用していないため、
+// cookie/ヘッダーを読まず固定ロケールを返すことで全ページの静的生成を可能にする。
 export default getRequestConfig(async () => {
-  let locale = "en";
-  const cookieStore = await cookies();
-  const headerList = await headers();
-
-  const localeCookie = cookieStore.get("NEXT_LOCALE");
-
-  if (!localeCookie) {
-    const acceptLanguage = headerList.get("accept-language");
-
-    if (acceptLanguage?.includes("pt") || acceptLanguage?.includes("pt-BR")) {
-      locale = "pt";
-    }
-  } else {
-    locale = localeCookie.value;
-  }
+  const locale = "en";
 
   return {
     locale,

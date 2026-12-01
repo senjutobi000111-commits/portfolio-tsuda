@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale } from "next-intl/server";
 import { Crimson_Pro, Inter, Noto_Sans_JP, Noto_Serif_JP, Unbounded } from "next/font/google";
 
 import JotaiProvider from "@/components/jotai-provider";
@@ -10,9 +9,6 @@ import { MotionWrapper } from "@/components/motion-wrapper";
 
 import "@/app/globals.css";
 
-// i18n が cookies()/headers() を使うため全ルートを動的レンダリングに固定（静的生成での失敗を回避）
-export const dynamic = "force-dynamic";
-
 const siteUrl = "https://portfolio-manekicat29.vercel.app";
 const siteName = "ManekiCat_29 | Portfolio";
 const siteDescription =
@@ -20,7 +16,7 @@ const siteDescription =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "",
+  title: siteName,
   description: siteDescription,
   openGraph: {
     type: "website",
@@ -86,21 +82,19 @@ const unbounded = Unbounded({
   display: "swap",
 });
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const locale = await getLocale();
-
   return (
-    <html lang={locale}>
+    <html lang="ja">
       <body
         className={`${jp.variable} ${unbounded.variable} ${inter.variable} ${crimson.variable} ${serifJp.variable} font-serif-jp bg-darkest antialiased`}
       >
         <JotaiProvider>
           <MotionWrapper>
-            <NextIntlClientProvider locale={locale}>{children}</NextIntlClientProvider>
+            <NextIntlClientProvider locale="en">{children}</NextIntlClientProvider>
           </MotionWrapper>
         </JotaiProvider>
         <Toaster richColors />

@@ -29,8 +29,8 @@ export async function generateMetadata({
     openGraph: {
       title: project.title,
       description: project.description.en,
-      type: "website",
-      images: [{ url: project.repoImage }],
+      type: "article",
+      images: [{ url: project.repoImage, width: 1280, height: 800, alt: project.title }],
     },
   };
 }
@@ -44,8 +44,25 @@ export default async function ProjectPage({
   const project = PROJECTS.find((p) => p.slug === slug);
   if (!project) notFound();
 
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: project.description.en,
+    image: `https://portfolio-manekicat29.vercel.app${project.repoImage}`,
+    url: `https://portfolio-manekicat29.vercel.app/projects/${project.slug}`,
+    creator: {
+      "@type": "Person",
+      name: "ManekiCat_29",
+    },
+  };
+
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+      />
       <Navbar />
 
       <section
