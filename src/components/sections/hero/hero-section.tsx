@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 
+import { ErrorBoundary } from "@/components/error-boundary";
 import AnimatedGradientBackground from "@/components/ui/animated-gradient-background";
 import { HeroButtons } from "@/components/sections/hero/hero-buttons";
 import { HeroOverlay } from "./hero-overlay";
@@ -42,8 +43,10 @@ export default function HeroSection() {
         }}
       />
 
-      {/* WebGL 3Dシーン（AIコア＋粒子） */}
-      <Hero3DScene />
+      {/* WebGL 3Dシーン（Dark Room）。WebGL非対応・読み込み失敗時はこのセクションだけ非表示にする */}
+      <ErrorBoundary>
+        <Hero3DScene />
+      </ErrorBoundary>
 
       {/* 暗いオーバーレイ — クライアントコンポーネントに分離 */}
       <HeroOverlay />
